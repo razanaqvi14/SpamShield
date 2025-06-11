@@ -111,7 +111,8 @@ st.image("./model's report.png")
 st.info(
     "1 is for SPAM and 0 for NOT SPAM\n\nDon't worry if you aren't able to understand this just focus on the accuracy, a machine learning engineer would understand it ;)"
 )
+
 st.markdown(
-    "<h5 style='text-align: center;'>made by NEXUS</h5>",
+    f"<p style='color: grey; text-align: center;'>made by <a style = 'text-decoration: None;' target='_blank' href= 'https://github.com/razanaqvi14'>Ali Raza</a></p>",
     unsafe_allow_html=True,
 )
