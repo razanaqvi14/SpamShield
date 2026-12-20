@@ -1,0 +1,1 @@
+"""SpamShield FastAPI backend package."""

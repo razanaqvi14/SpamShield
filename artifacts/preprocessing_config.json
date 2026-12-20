@@ -1,0 +1,7 @@
+{
+  "repair_mojibake": true,
+  "unescape_html": true,
+  "replace_entities": true,
+  "lowercase": true,
+  "max_chars": 5000
+}

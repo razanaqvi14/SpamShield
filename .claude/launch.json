@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "backend.app.main:app", "--port", "8000"],
+      "env": { "DATABASE_URL": "sqlite:///./local-dev.db", "FRONTEND_ORIGIN": "http://localhost:3000" },
+      "port": 8000
+    },
+    {
+      "name": "web-static",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "http.server", "3000", "--bind", "127.0.0.1", "--directory", "frontend/out"],
+      "port": 3000
+    }
+  ]
+}

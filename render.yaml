@@ -1,0 +1,75 @@
+# Render Blueprint for SpamShield: one FastAPI web service + one static site (both Free).
+# Database: Neon PostgreSQL (external). Render Free has no pre-deploy command, so Alembic
+# migrations are applied manually before first traffic; see docs/deployment-render.md.
+services:
+  # FastAPI backend: Render Free Web Service (CPU-only, 512 MB, single worker)
+  - type: web
+    name: spamshield-api
+    runtime: python
+    plan: free
+    # Region is fixed at creation. Put the Neon project in AWS us-west-2 (Oregon) to match.
+    region: oregon
+    autoDeployTrigger: commit
+    # Only redeploy the API when something it actually uses changes.
+    buildFilter:
+      paths:
+        - src/**
+        - backend/**
+        - artifacts/**
+        - docs/evaluation/**
+        - requirements.txt
+        - pyproject.toml
+        - .python-version
+    # requirements.txt pins the runtime deps; the second step installs the local
+    # `spamshield` ML package from src/ (it is not on PyPI) without re-resolving deps.
+    buildCommand: pip install -r requirements.txt && pip install --no-deps .
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    # /health never queries the database, so health checks don't keep Neon awake.
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      # 0.1 vCPU: one BLAS/OpenMP thread avoids oversubscription and per-thread memory.
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      # Neon *pooled* connection string (…-pooler…, sslmode=require). Secret: set in dashboard.
+      - key: DATABASE_URL
+        sync: false
+      # Exact static-site origin(s), comma-separated, no trailing slash, never "*".
+      - key: FRONTEND_ORIGIN
+        sync: false
+
+  # Next.js frontend: Render Static Site (output: 'export' -> frontend/out)
+  - type: web
+    name: spamshield-web
+    runtime: static
+    rootDir: frontend
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      # Public API base URL, baked into the bundle at build time. Rebuild after changing it.
+      - key: NEXT_PUBLIC_API_BASE_URL
+        sync: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

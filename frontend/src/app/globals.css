@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * SpamShield design tokens.
+ * A warm "paper and ink" palette. Colour is reserved for meaning:
+ *   spam    -> signal red
+ *   ham     -> ledger green
+ *   thresh  -> ochre (only ever marks the decision threshold)
+ */
+@theme {
+  --color-paper: #f3f1ec;
+  --color-sheet: #fbfaf7;
+  --color-well: #ebe8e1;
+  --color-rule: #d9d5cc;
+  --color-rule-strong: #b3ad9f;
+  --color-ink: #17181b;
+  --color-ink-2: #45484f;
+  --color-ink-3: #6b6e75;
+
+  --color-spam: #b42318;
+  --color-spam-ink: #8f1c13;
+  --color-spam-wash: #f8e9e6;
+  --color-ham: #1d6a4e;
+  --color-ham-ink: #16523c;
+  --color-ham-wash: #e6f0ea;
+  --color-thresh: #9a6200;
+  --color-thresh-wash: #f6ecd9;
+
+  /* Chart series (validated: lightness, chroma, CVD separation, contrast on --color-sheet) */
+  --color-viz-1: #2370cd;
+  --color-viz-2: #e0662a;
+  --color-viz-3: #7a5af0;
+
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-plex-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --animate-reveal: reveal 180ms ease-out both;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mono "label" style used for section indices and data captions */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Indeterminate progress rule used while a prediction is in flight */
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}

@@ -1,0 +1,2 @@
+# Synced backend dependency file (mirrors repo-root requirements.txt)
+-r ../requirements.txt

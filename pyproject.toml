@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spamshield"
+version = "2.0.0"
+description = "Reproducible, lightweight SMS spam detection pipeline and inference package."
+readme = "docs/phase2_ml_report.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "Ali Raza" }]
+dependencies = [
+    "scikit-learn>=1.5,<2.0",
+    "numpy>=1.26,<3.0",
+    "scipy>=1.12,<2.0",
+    "joblib>=1.3,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pandas>=2.2,<4.0",
+    "matplotlib>=3.8,<4.0",
+    "seaborn>=0.13,<1.0",
+    "pytest>=8.0,<10.0",
+    "ruff>=0.6,<1.0",
+]
+legacy = [
+    "gensim>=4.3,<5.0",
+    "nltk>=3.9,<4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "backend"]
+exclude = ["legacy", ".venv", "notebooks", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "W"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["spamshield", "backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests"]
+pythonpath = ["src", "."]
+addopts = "-v --tb=short"
+filterwarnings = [
+    # FastAPI's TestClient import path warning from the installed Starlette version (test-only).
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
