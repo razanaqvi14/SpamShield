@@ -257,3 +257,15 @@ def test_startup_warm_up_does_not_persist_anything() -> None:
     with TestClient(app) as tc:
         Base.metadata.create_all(app.state.db_manager.engine)
         assert tc.get("/api/stats").json()["total_predictions"] == 0
+
+
+def test_unknown_routes_and_methods_use_the_error_shape() -> None:
+    app = create_app(settings_override=_settings())
+    with TestClient(app) as tc:
+        missing = tc.get("/api/does-not-exist")
+        assert missing.status_code == 404
+        assert missing.json() == {"detail": "Not Found", "error_code": "HTTP_404"}
+        wrong_method = tc.get("/api/predict")
+        assert wrong_method.status_code == 405
+        assert wrong_method.json()["error_code"] == "HTTP_405"
+        assert "POST" in wrong_method.headers.get("allow", "")

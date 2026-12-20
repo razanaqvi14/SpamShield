@@ -2,7 +2,7 @@
 
 SpamShield deploys as **two free Render services** and **one free Neon PostgreSQL database**, using the [render.yaml](../render.yaml) Blueprint.
 
-> **Status:** deployment has been prepared and verified locally (tests and production static build), but it has **not** been run. No Neon project has been provisioned or migrated yet. Follow these steps in order.
+> **Status:** deployed. The site is at https://spamshield-web.onrender.com and the API at https://spamshield-api-gnc1.onrender.com (Render added the `-gnc1` suffix to the service name). Neon is migrated to `0001_initial_schema`. These steps are how it was set up, and how to deploy your own copy.
 
 ## Step 1: Provision Neon PostgreSQL
 
@@ -28,7 +28,7 @@ The API never creates tables itself. Until this step is done, predictions still 
 
 ## Step 3: Create the services from the Blueprint
 
-Render deploys from GitHub, so the code must be pushed first. In Render, choose **New → Blueprint**, connect the `spamshield` repository and branch, and Render reads `render.yaml`.
+Render deploys from GitHub, so the code must be pushed first. In Render, choose **New → Blueprint**, connect the `SpamShield` repository and branch, and Render reads `render.yaml`.
 
 Render asks for the three `sync: false` values **only during this first Blueprint creation**. Later Blueprint syncs ignore them, so after that you change them under each service's **Environment** tab. Render URLs follow the service name (`https://<name>.onrender.com`). If a name is taken, Render adds a suffix. Enter the expected URLs now and correct them afterwards if needed:
 

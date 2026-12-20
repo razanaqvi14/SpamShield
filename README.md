@@ -2,7 +2,9 @@
 
 A full-stack, privacy-first SMS spam classification application built with a calibrated scikit-learn ML pipeline, **FastAPI**, **Neon PostgreSQL**, and a statically exported **Next.js** frontend.
 
-> **Live demo:** not deployed yet. The link will be added here once the Render services are live.
+**Live demo: [spamshield-web.onrender.com](https://spamshield-web.onrender.com)** · API: [spamshield-api-gnc1.onrender.com/health](https://spamshield-api-gnc1.onrender.com/health)
+
+> Runs on free tiers: after about 15 idle minutes the API sleeps, so the first analysis can take up to a minute while it wakes. The rest of the page works immediately.
 
 ![SpamShield analysing a message: verdict, calibrated score against the 0.42 threshold, and the words that moved it](docs/screenshots/prediction-result.png)
 
@@ -92,7 +94,7 @@ See [docs/development.md](docs/development.md) for database modes, testing the r
 | API | Render Free Web Service (Python 3.12.10, Oregon) | `pip install -r requirements.txt && pip install --no-deps .`, then Uvicorn on `$PORT` |
 | Database | Neon PostgreSQL (free, AWS us-west-2) | pooled URL for the API, direct URL for Alembic migrations |
 
-Both services are defined in [`render.yaml`](render.yaml). **Status:** prepared and verified locally. Nothing is deployed yet and no production database has been migrated. Follow [docs/deployment-render.md](docs/deployment-render.md).
+Both services are defined in [`render.yaml`](render.yaml) and redeploy automatically when relevant files change on `master`. The production database is migrated to `0001_initial_schema`. To deploy your own copy, follow [docs/deployment-render.md](docs/deployment-render.md).
 
 ## Documentation
 

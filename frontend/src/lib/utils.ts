@@ -3,7 +3,7 @@ export const MAX_INPUT_CHARS = 5000;
 /** Hard request limit enforced by the API schema (MAX_INPUT_CHARS * 4). */
 export const MAX_REQUEST_CHARS = MAX_INPUT_CHARS * 4;
 
-export const GITHUB_REPO_URL = "https://github.com/razanaqvi14/spamshield";
+export const GITHUB_REPO_URL = "https://github.com/razanaqvi14/SpamShield";
 export const AUTHOR_NAME = "Ali Raza";
 export const AUTHOR_GITHUB_URL = "https://github.com/razanaqvi14";
 export const DATASET_URL = "https://archive.ics.uci.edu/dataset/228/sms+spam+collection";

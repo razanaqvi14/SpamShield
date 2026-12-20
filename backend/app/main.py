@@ -6,10 +6,11 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.app.api.routes import feedback, health, model_info, prediction, stats
 from backend.app.config import Settings, configure_logging, get_settings
@@ -89,11 +90,13 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             content={"detail": clean_msg, "error_code": "VALIDATION_ERROR"},
         )
 
-    @application.exception_handler(HTTPException)
-    async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
+    # Registered on Starlette's base class so router-level 404/405 responses get the same shape.
+    @application.exception_handler(StarletteHTTPException)
+    async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         return JSONResponse(
             status_code=exc.status_code,
             content={"detail": str(exc.detail), "error_code": f"HTTP_{exc.status_code}"},
+            headers=getattr(exc, "headers", None),
         )
 
     @application.exception_handler(Exception)

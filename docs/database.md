@@ -44,4 +44,4 @@ alembic -c backend/alembic.ini upgrade head
 alembic -c backend/alembic.ini current
 ```
 
-> **Status:** the migration has been verified on SQLite only. No Neon database has been provisioned or migrated yet. The API never creates tables at startup. Run `alembic -c backend/alembic.ini upgrade head` with `DATABASE_URL_UNPOOLED` set before the first deploy (see [deployment-render.md](deployment-render.md)).
+> **Status:** production Neon database migrated to `0001_initial_schema`, and verified live through `/health/ready`, a logged prediction and stored feedback. The API never creates tables at startup. Run `alembic -c backend/alembic.ini upgrade head` with `DATABASE_URL_UNPOOLED` set before the first deploy (see [deployment-render.md](deployment-render.md)).
