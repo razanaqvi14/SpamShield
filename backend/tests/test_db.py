@@ -210,3 +210,37 @@ def test_cascade_delete_removes_feedback(db_manager: DatabaseManager) -> None:
         assert session.query(PredictionFeedback).count() == 0
     finally:
         session.close()
+
+
+def test_alembic_cli_runs_outside_pytest_import_path(tmp_path) -> None:
+    """Run the real `alembic` console script (not pytest's sys.path) from an unrelated folder,
+    exactly as the deployment guide instructs, to catch import-path breakage in env.py."""
+    import os
+    import shutil
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parents[2]
+    exe = shutil.which("alembic", path=str(Path(sys.executable).parent))
+    assert exe, "alembic console script not found next to the Python interpreter"
+    env = {k: v for k, v in os.environ.items() if k not in {"DATABASE_URL", "PYTHONPATH"}}
+    env["DATABASE_URL_UNPOOLED"] = f"sqlite:///{(tmp_path / 'cli.db').as_posix()}"
+    result = subprocess.run(
+        [exe, "-c", str(repo / "backend" / "alembic.ini"), "upgrade", "head"],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stderr[-2000:]
+    current = subprocess.run(
+        [exe, "-c", str(repo / "backend" / "alembic.ini"), "current"],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert "0001_initial_schema (head)" in current.stdout
