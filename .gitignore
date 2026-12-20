@@ -55,5 +55,5 @@ npm-debug.log*
 *.db
 *.sqlite
 
-# Claude Code local settings (launch.json is shared on purpose)
-.claude/settings.local.json
+# Claude Code local configuration (kept off GitHub)
+.claude/

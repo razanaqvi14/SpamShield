@@ -61,8 +61,6 @@ $env:NEXT_PUBLIC_API_BASE_URL = "http://localhost:8000"; npm run build
 python -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
 
-`.claude/launch.json` defines the same two processes (`api` with a SQLite database, `web-static` serving `frontend/out`) for the Claude desktop preview.
-
 ## 3. Tests and checks
 
 ```powershell
